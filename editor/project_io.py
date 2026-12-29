@@ -197,6 +197,8 @@ def _copy(items, folder, label, explicit=None):
         label='Manuscript'
     target=unique_name(folder,label)
     native=[n for n in items if n=='paper/main.tex' or n.endswith('/paper/main.tex')]
+    if 'paper/main.tex' in native and 'rs-manifest.json' in items:
+        native=['paper/main.tex']
     if len(native)==1 and (not explicit or explicit==native[0]):
         prefix=native[0][:-len('paper/main.tex')]
         master=native[0]
@@ -241,7 +243,11 @@ def _copy(items, folder, label, explicit=None):
                 meta=json.loads(src.read(8*1024**2))
             expected=meta['files']
             actual={n:file_hash(p) for p,n in on_disk_files(root)}
-            if actual!=expected:
+            # Some macOS volumes return decomposed Unicode names.
+            def normalized(files):
+                return {unicodedata.normalize('NFC',k):v for k,v in files.items()}
+            if (not isinstance(expected,dict) or len(actual)!=len(expected)
+                    or normalized(actual)!=normalized(expected)):
                 raise ValueError(tr('Project ZIP file list or hashes do not match. Check the original archive.'))
         if not rs and not (root/'rsstudio.json').exists():
             (root/'rsstudio.json').write_text(json.dumps({'version':3,'original_main':PurePosixPath(master).name}),'utf-8')

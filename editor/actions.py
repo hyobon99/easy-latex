@@ -55,6 +55,8 @@ class Integration:
         menu=QMenu(self)
         self.ui.action(menu,'Start screen…',self.launchHome)
         self.ui.action(menu,'Open project…',self.openProject)
+        self.ui.action(menu,'Open from Zotero…',self.openZotero)
+        self.ui.action(menu,'Save to Zotero…',self.saveZotero)
         self.ui.action(menu,'Duplicate project…',self.cloneProject)
         self.ui.action(menu,'Show project folder',lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.pr.base))))
         menu.addSeparator()
@@ -67,6 +69,15 @@ class Integration:
         menu.insertMenu(menu.actions()[-1],self.languageMenu)
         self.pathlab.setMenu(menu)
         h.addWidget(self.pathlab)
+    def openZotero(self):
+        from zotero_ui import choose_project
+        try:
+            target=choose_project(self)
+            if target and target.resolve()!=self.pr.base.resolve():self.launchProject(target)
+        except Exception as exc:QMessageBox.warning(self,tr('Open from Zotero'),str(exc))
+    def saveZotero(self):
+        from zotero_ui import save_version
+        return save_version(self)
     def launchHome(self):
         from home import Home
         hub=Home(self)
@@ -86,7 +97,9 @@ class Integration:
         if not folder:return
         try:
             from home import resolve_project
+            from zotero_ui import check_local
             p=resolve_project(self,Path(folder))
+            if p:p=check_local(self,p)
             if p:self.launchProject(p)
         except Exception as e:QMessageBox.warning(self,tr('Open project'),str(e))
     def cloneProject(self):

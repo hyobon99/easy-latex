@@ -142,6 +142,8 @@ class Home(QDialog):
             right.addWidget(t);right.addWidget(q)
             self.applabel[name]=t;self.apphint[name]=q
             right.addSpacing(3)
+        self.zoteroProjects=button(tr('Open from Zotero'),self.openZotero,'cloud','outline')
+        right.addWidget(self.zoteroProjects)
         right.addStretch()
         self.hint=text('');right.addWidget(self.hint)
         body.addWidget(side,4)
@@ -187,9 +189,12 @@ class Home(QDialog):
         self.list.setVisible(bool(self.paths));self.empty.setVisible(not bool(self.paths))
     def clearHistory(self):
         RECENT.unlink(missing_ok=True);self.refresh()
-    def choose(self,path):
+    def choose(self,path,*,from_zotero=False):
         try:
             self.target=resolve_project(self,path)
+            if self.target and not from_zotero:
+                from zotero_ui import check_local
+                self.target=check_local(self,self.target)
             if self.target:self.accept()
         except Exception as e:QMessageBox.warning(self,tr('Check project'),str(e))
     def take(self):
@@ -209,6 +214,10 @@ class Home(QDialog):
         if not folder:return
         try:self.choose(import_zip(source,folder))
         except Exception as e:QMessageBox.warning(self,tr('Open ZIP'),str(e))
+    def openZotero(self):
+        from zotero_ui import choose_project
+        target=choose_project(self)
+        if target:self.choose(target,from_zotero=True)
     def tutorial(self):
         from demo import create_demo
         folder=QFileDialog.getExistingDirectory(self,tr('Where to create a new tutorial folder'),str(Path.home()))

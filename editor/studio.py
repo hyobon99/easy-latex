@@ -149,6 +149,12 @@ class Studio(ResearchTools,Integration,QMainWindow):
         self.status.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
         self.status.setMinimumWidth(60);h.addSpacing(6);h.addWidget(self.status,1)
         self.researchMenu(h)
+        self.zoteroButton=self.ui.button('Zotero',None,'cloud',tip='Save a version or continue work from Zotero')
+        self.zoteroMenu=QMenu(self)
+        self.ui.action(self.zoteroMenu,'Save to Zotero…',self.saveZotero)
+        self.ui.action(self.zoteroMenu,'Open from Zotero…',self.openZotero)
+        self.zoteroButton.setMenu(self.zoteroMenu)
+        h.addWidget(self.zoteroButton)
         self.historyButton=self.ui.button('History',self.history,'history',tip='View or restore an earlier manuscript.')
         h.addWidget(self.historyButton)
         h.addWidget(self.ui.button('',self.folder,'folder',tip='Folder containing the manuscript and PDF'))
@@ -160,6 +166,7 @@ class Studio(ResearchTools,Integration,QMainWindow):
         self.ui.action(self.exMenu,'Submission checks and ZIP…',lambda:self.research('journal'))
         self.ui.action(self.exMenu,'Save LaTeX ZIP with referenced files…',self.exportZip)
         self.ui.action(self.exMenu,'Save research ZIP with code, data and revisions…',self.exportResearch)
+        self.ui.action(self.exMenu,'Save to Zotero…',self.saveZotero)
         self.ui.action(self.exMenu,'Save a copy of main.tex…',self.exportTex)
         self.exMenu.addSeparator()
         self.ui.action(self.exMenu,'View compile log',self.showLog)
@@ -364,7 +371,9 @@ class Studio(ResearchTools,Integration,QMainWindow):
         self.cites.update({entry[2]:str(i) for i,entry in enumerate(bibliography(self.source.toPlainText()),1)})
     def condense(self,*_):
         # Keep the primary actions reachable on smaller laptop screens.
-        compact=self.width()<1140
+        compact=self.width()<1220
+        self.zoteroButton.setText('' if compact else 'Zotero')
+        self.zoteroButton.setAccessibleName('Zotero')
         for control,source in ((self.navBtn,'Navigate'),(self.historyButton,'History')):
             label=tr(source)
             control.setAccessibleName(label)
@@ -791,6 +800,9 @@ class Studio(ResearchTools,Integration,QMainWindow):
                 self.statusText('Saving and closing','wait')
                 self.exitTimer.start()
                 return
+        from zotero_ui import allow_close
+        if not allow_close(self):
+            event.ignore();return
         self.stopping=True
         self.bodyTools.shutdown()
         for t in (self.jumptimer,self.saveTimer,self.buildTimer,self.timeout,self.watch):t.stop()

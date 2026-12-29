@@ -29,6 +29,8 @@ def display_languages(app):
             try:
                 require(home.windowTitle().startswith(APP_NAME),'Incorrect window title')
                 require(home.folderBtn.text()==expected[code],'Incorrect start screen for '+code)
+                project_label=catalogue(code).get('Open from Zotero','Open from Zotero')
+                require(home.zoteroProjects.text()==project_label,'Missing Zotero project control for '+code)
                 choices=home.languageButton.menu().actions()
                 require([a.text() for a in choices]==list(LANGUAGES.values()),'Language choices missing')
                 require([a.data() for a in choices if a.isChecked()]==[code],'Incorrect selection')
@@ -48,6 +50,55 @@ def display_languages(app):
         set_language(before,persist=False)
         configure_qt(app)
     return checks
+
+
+def zotero_project_check(parent):
+    """Exercise the shipped panels and archive format with no external application."""
+    from dataclasses import replace
+    from zotero_projects import restore, needs_reminder
+    from zotero_store import Destination, Library
+    from zotero_ui import OpenVersion, SaveVersion
+
+    class Offline:
+        prefs = {}
+        service = 'Offline'
+        versions = ()
+
+        def library(self):
+            return Library(1, self.versions)
+
+        def destination(self, library):
+            return Destination(library.personal, None, 'Test', 'test')
+
+        def save(self, path, entry, target, expected):
+            saved = replace(entry, path=path, document='AAAA2222', attachment='BBBB3333')
+            self.versions = (saved,)
+            return saved
+
+    with tempfile.TemporaryDirectory(prefix='easy-latex-check-') as tmp:
+        store = Offline()
+        store.db = Path(tmp)/'offline'/'unused'
+        parent.save = lambda: True
+        panel = SaveVersion(parent, tmp, store)
+        try:
+            panel.refresh()
+            require(panel.go.isEnabled() and panel.prepared, 'Cannot prepare a project ZIP')
+            require('paper/main.tex' in panel.prepared.files, 'Missing manuscript')
+            panel.submit()
+            require(panel.saved and panel.saved.available, 'Offline project save failed')
+            picker = OpenVersion(parent, store)
+            try:
+                picker.refresh()
+                require(picker.extract.isEnabled() and picker.selected() == panel.saved, 'Missing saved version')
+                copy = restore(store, picker.selected(), tmp)
+                require((copy/'paper/main.tex').read_bytes()==parent.pr.last, 'Project round trip failed')
+                require(not needs_reminder(copy), 'Unexpected unsaved changes')
+            finally:
+                picker.reject()
+                picker.deleteLater()
+        finally:
+            panel.reject()
+            panel.deleteLater()
 
 
 def features(pr,app):
@@ -115,6 +166,8 @@ def features(pr,app):
         d.deleteLater()
         app.processEvents()
         result.append(cls.__name__+(':'+args[0] if cls==Structured else ''))
+    zotero_project_check(w)
+    result.append('zotero-projects-offline')
     w.close()
     xlsx=pr.base/'plots/data/temporary.xlsx'
     book=openpyxl.Workbook()

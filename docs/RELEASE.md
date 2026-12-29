@@ -3,6 +3,7 @@
 - Run `python tools/source_archive.py` and inspect the contents against `tools/public-files.txt`. Extract the source ZIP into an empty directory for each native build.
 - Run `.\windows\build.cmd` on Windows or `bash macos/build.command` on a Mac. Keep build reports, private projects and credentials out of public archives.
 - Check the product name, version, English default, all four language choices and localized help in the packaged application. Open an existing manuscript in a test folder and verify that switching languages preserves the text, selection and review status.
+- The package check must include `zotero-projects-offline`. For an end-to-end test, use a synthetic project in two dedicated test libraries. Verify personal-library saves, a missing attachment, a round trip, local-only closing and separate edits. A successful desktop save does not establish that a cloud upload finished.
 - Review notices and corresponding sources for the components you ship. Sign where applicable, test the final files and verify your published checksums against them. Document the architectures and platforms you actually tested.
 
 ## 공개용 파일 만들기

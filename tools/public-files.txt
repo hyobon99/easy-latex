@@ -19,6 +19,7 @@ docs/guide-zh-CN.md
 docs/languages.png
 docs/math.png
 docs/review.png
+docs/zotero.png
 editor/actions.py
 editor/assist_ui.py
 editor/assistance.py
@@ -76,6 +77,9 @@ editor/verification.py
 editor/version.py
 editor/workspace.py
 editor/zlibrary.py
+editor/zotero_projects.py
+editor/zotero_store.py
+editor/zotero_ui.py
 guide.md
 licenses/AMSFonts-OFL.txt
 licenses/DejaVu.txt
@@ -119,6 +123,7 @@ tests/test_publishing.py
 tests/test_release.py
 tests/test_research.py
 tests/test_workflow.py
+tests/test_zotero_projects.py
 tools/app_metadata.py
 tools/build.py
 tools/notices.py

@@ -1,5 +1,11 @@
 # easy latex release notes
 
+## 3.1.0
+
+- Save an editable project to the personal Zotero desktop library, sync its stored ZIP through Zotero Storage or WebDAV and open it on another computer. A preview lists included files and the compressed size.
+- Continue a matching local copy, open older versions in new folders and keep parallel edits separate. Linked projects can remind you to save a version before closing. Project records stay out of citation search.
+- Added an offline round-trip check to the Windows and macOS build and instructions in all four languages. Projects that do not use Zotero still open locally.
+
 ## 3.0.0
 
 - RS Studio is now **easy latex**. Windows and macOS builds use the new app name and icon.

@@ -30,6 +30,18 @@ The interface and help work offline. Switching languages leaves manuscript text,
 
 [Math picker](docs/math.png) · [Change review](docs/changes.png)
 
+## Continue a project on another computer
+
+1. Run easy latex 3.1 or later on both computers. Sign in to the same Zotero desktop account and enable **file syncing** on both. Use the same Zotero Storage or WebDAV configuration. [Zotero sync guide](https://www.zotero.org/support/sync)
+2. On the first computer, select **My Library** or a personal collection in Zotero. A dedicated collection such as *Manuscripts* keeps project files together. In the editor choose **Zotero → Save to Zotero…**. Check the file list and size, then save. Wait for Zotero to finish syncing.
+3. On the other computer, sync Zotero. Choose **Open from Zotero** on the start screen, select a version and click **Open a new copy**. Pick a folder outside Zotero's data directory. To send edits back, save a new version and let Zotero sync again.
+
+![Reviewing a synthetic project's files, destination and ZIP size before saving](docs/zotero.png)
+
+Each changed version adds a full stored ZIP in your personal library. Normal editing and autosave stay local. The optional close reminder helps you remember the last transfer. The app checks the local copy. Verify completion and available space in Zotero. If the ZIP is missing, use **Show in Zotero**, download the attachment there and **Refresh** in easy latex.
+
+**Continue local edits** resumes a matching recent folder. **Show earlier versions** reveals older saves. Separate edits on two computers are kept as different versions. Review them before choosing which copy to continue. [Storage and conflict details](docs/PROJECTS.md)
+
 ## Try a reproducible update
 
 The tutorial changes a simulated amplitude from 1.00 to 0.80 mm. Open **Review results**, select Fig1 and run the Python preview. Point 26 shows 0.80 mm at 0.25 s. Apply the figure, then choose **Research tools → Link values in text and tables** and approve `Peak`. The abstract and table update together. RMS stays at 0.704 mm until you approve its new value of 0.563 mm.
@@ -43,7 +55,7 @@ Use the figure editor to set dimensions, adjust curves and axes, move legends, i
 ## What is included
 
 - The packaged app includes Tectonic, a local TeX cache, a PDF reader, Python, Matplotlib, NumPy and openpyxl. Automatic compilation uses local resources. Download extra TeX packages explicitly when needed.
-- MATLAB and Zotero are optional local installations. Configure them in **External apps**. Sign in and sync through Zotero. The app reads your library without writing to its database.
+- MATLAB and Zotero are optional local installations. Configure them in **External apps**. Zotero handles sign-in and synchronization. Citation tools read library data. An explicit project save asks the running Zotero desktop application to add a stored attachment. easy latex never writes directly to the Zotero database.
 - Local checks cover terminology, units, references, cross-references and figure quality. An optional assistant can use your own compatible model server after you review the request.
 - The submission tool previews files, creates journal-specific working copies and checks for common issues. Inspect anonymous drafts manually. Check the target journal's template and requirements.
 
@@ -78,7 +90,7 @@ You can also run `python tools/build.py` with these options. To package only the
 ## Compatibility and privacy
 
 - Existing RS Studio projects with `paper/main.tex` remain usable. The app retains `rsstudio.json`, `\RSvalue` commands, legacy settings paths and the `RS_STUDIO_*` environment variables. [Project layout and migration](docs/PROJECTS.md)
-- Review plot code before running it. Scripts run with your permissions. A research ZIP can contain data, code, excerpts, reviews, deleted text and change reasons. Inspect the submission ZIP separately.
+- Review plot code before running it. Scripts run with your permissions. Research and Zotero ZIPs can contain data, code, excerpts, reviews, deleted text and change reasons. Inspect the submission ZIP separately.
 - The interface language preference lives in `display.json` in your per-user settings directory. No manuscript upload, sign-in or translation key is needed to change the interface.
 - The application code and original documentation use the [MIT license](LICENSE). Dependencies, fonts, TeX resources, templates and research materials have separate terms. See [third-party notices](THIRD_PARTY.md) and the [release checklist](docs/RELEASE.md).
 

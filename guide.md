@@ -96,6 +96,16 @@ Choose **External apps** to detect, select or disable an installation. Pick the 
 - Sign in and sync in Zotero. Click **Cite → Refresh**. Use **Reference tools** to select a Zotero data file if needed. The app reads Zotero without editing its database. You can still work with manuscript references and BibTeX on their own.
 - In **Evidence and PDFs**, associate an excerpt, page or note with a citation. Export a literature map. Local PDF paths stay on this computer. Reconnect the documents on a different computer.
 
+### Move between computers with Zotero
+
+1. Start Zotero desktop on both computers. Use the same account and enable **file syncing** on each with the same Zotero Storage or WebDAV setup. Downloading at sync time makes files available right away. [Zotero sync guide](https://www.zotero.org/support/sync)
+2. In Zotero select **My Library** or a personal collection. In the editor choose **Zotero → Save to Zotero…** (the cloud icon on small screens). Review the files, ZIP size and destination, then save. Wait until Zotero finishes syncing.
+3. On the other computer sync Zotero, then choose **Open from Zotero → Open a new copy**. Pick a folder outside the Zotero data directory. If a file is missing, click **Show in Zotero**, download the attachment and click **Refresh**. To return edits, save another version and sync.
+
+**Continue local edits** opens a matching recent folder. **Show earlier versions** lets you recover an older copy. If two computers have different edits, review both versions. Saving separately preserves both. Each changed version uses space for a full ZIP. Local autosave stays on this computer. Linked copies can remind you before closing.
+
+The ZIP includes supported manuscript files, figures, code, data, bibliography, notes and tracked edits including deleted text and reasons. Review the contents for private information. Personal settings, script trust and external PDFs stay on this computer. The main PDF is rebuilt. Only run code you trust.
+
 ## 7. Edit tables, equations and text
 
 Place the cursor in a table or math environment and choose its editor from **Research tools**. Preview it in the manuscript before applying. Use the LaTeX tab for nested structures.

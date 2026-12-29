@@ -24,6 +24,13 @@ def icon(key,ink='#314b5f',d=20):
         p.setPen(QPen(QColor('#b1f4db'),1.8,Qt.SolidLine,Qt.RoundCap,Qt.RoundJoin))
         line(16.2,5.1,19.6,9.5)
         line(20,5.1,15.8,9.5)
+    elif key=='cloud':
+        cloud=QPainterPath(QPointF(6.6,18.2))
+        cloud.cubicTo(.4,18.2,.2,9.1,6,9.1)
+        cloud.cubicTo(7.7,1.8,17.2,2.6,18.3,9.1)
+        cloud.cubicTo(24.5,9.8,23.1,18.2,17.3,18.2)
+        p.drawPath(cloud)
+        line(12,20,12,10.2);line(8.8,13.4,12,10.2,15.2,13.4)
     elif key=='globe':
         p.setPen(QPen(QColor(ink),1.55,Qt.SolidLine,Qt.RoundCap,Qt.RoundJoin))
         p.drawEllipse(QRectF(2.6,2.6,18.8,18.8))

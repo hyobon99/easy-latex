@@ -10,6 +10,7 @@ from workspace import read_text,atomic
 from manuscript import bibliography,brace_end
 from notation import CITE
 from localapps import zotero_path,zotero_db
+from zotero_store import is_project
 
 DEFAULT=''
 KEY=re.compile(r'^[A-Z0-9]{8}$')
@@ -166,7 +167,7 @@ def apiread(get=request_api):
     items=[]
     for obj in data:
         d=obj['data'];key=obj['key']
-        if d.get('deleted') or d.get('itemType') in ('annotation','attachment','note') or not d.get('title'):continue
+        if d.get('deleted') or d.get('itemType') in ('annotation','attachment','note') or not d.get('title') or is_project(d):continue
         people=[(p.get('lastName',p.get('name','')),p.get('firstName','')) for p in d.get('creators',[]) if p.get('creatorType') in ('author','inventor','programmer','presenter','contributor')]
         items.append(entry(key,d,people,d.get('collections',[]),files.get(key,'')))
     return Library(items,folders,tr('Zotero local API'))
@@ -205,7 +206,7 @@ def dbread(file):
         values=defaultdict(dict);contributors=defaultdict(list);members=defaultdict(list);files={}
         for i,k,v in c.execute("""select itemID,fieldName,value from itemData join fields using(fieldID)
                 join itemDataValues using(valueID) join items using(itemID) where items.libraryid=?
-                and fieldName in ('title','DOI','date','url','publicationTitle','proceedingsTitle','bookTitle','conferenceName',
+                and fieldName in ('title','extra','DOI','date','url','publicationTitle','proceedingsTitle','bookTitle','conferenceName',
                 'repository','institution','university','websiteTitle','journalAbbreviation','volume','issue','number',
                 'publisher','citationKey','articleNumber','pages')""",(lid,)):
             if i in base:values[i][k]=v
@@ -223,6 +224,7 @@ def dbread(file):
         for i,(key,kind) in base.items():
             if values[i].get('title'):
                 values[i]['itemType']=kind
+                if is_project(values[i]):continue
                 items.append(entry(key,values[i],contributors[i],members[i],files.get(i,'')))
         return Library(items,folders,tr('Zotero file · Read-only'))
 def fetch(file=None):

@@ -63,6 +63,7 @@ def check(argv, target, frozen, compiler=None, project=None):
     data = json.loads(target.read_text('utf-8'))
     if (not data.get('ok') or data.get('name') != NAME or data.get('version') != VERSION
             or data.get('initial_language') != 'en' or set(data.get('languages', {})) != {'en','ja','zh-CN','ko'}
+            or 'zotero-projects-offline' not in data.get('features', ())
             or data['frozen'] != frozen or not data['synthetic_plot_rendered']
             or data['pages'] < 1 or data['synctex_lines'] < 1
             or data['architecture'] != platform.machine()

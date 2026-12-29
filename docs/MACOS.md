@@ -71,6 +71,10 @@ open "easy latex.app"
 - `.app`을 일반 ZIP 도구로 다시 압축하면 번들 내부 링크나 권한이 달라질 수 있습니다. 빌드에서 만든 ZIP을 사용하세요.
 - 기본 앱은 로컬 테스트용 ad-hoc 서명입니다. Developer ID 서명과 공증을 한 빌드는 별도로 마련해야 합니다. [Apple의 배포용 서명 안내](https://developer.apple.com/documentation/xcode/creating-distribution-signed-code-for-the-mac)와 [공증 안내](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)를 참고하세요.
 
+## Zotero 프로젝트 확인
+
+빌드 검사의 `features` 목록에서 `zotero-projects-offline`을 확인하세요. 이 검사는 임시 프로젝트와 가상 서재를 사용하므로 계정 없이 실행됩니다. 실제 연동을 확인할 때는 별도의 시험용 서재와 예제만 사용하세요. **Zotero → Zotero에 저장…**으로 보낸 ZIP을 Mac과 Windows 양쪽에서 열고 한글 파일명, 참고문헌 연결, 그림 및 코드, PDF 재컴파일을 확인하세요. Zotero의 파일 동기화가 끝나기 전에는 다른 컴퓨터에서 최신 첨부파일을 읽지 못할 수 있습니다.
+
 ## Mac의 코딩 도우미에게 전달할 요청
 
 > 이 폴더는 easy latex의 Windows 및 macOS 공용 소스다. README.md와 docs/MACOS.md를 읽고 현재 Mac의 CPU, macOS 버전과 Python을 확인하라. bash macos/build.command로 네이티브 앱과 ZIP을 만들고 실패 시 원인을 고쳐 다시 검사하라. 보고서와 체크섬, codesign 결과, 초기 영어 표시와 4개 언어 전환, 가상 사인파 예제 컴파일과 그림 갱신을 직접 확인하라. 원고 폴더를 제공받은 경우에만 --project로 원고 사본도 검사하라. 개인 파일을 패키지에 포함하지 말고 외부 게시나 인증서 사용은 하지 마라. 완료 후 앱, ZIP, 체크섬 경로와 아직 확인하지 못한 항목을 알려 줘.
